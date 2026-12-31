@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: briefready-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w @briefready/shared && npm run build -w @briefready/api
+    startCommand: npm run start -w @briefready/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: WEB_ORIGIN
+        value: https://shivansh31414.github.io
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: AI_MOCK_MODE
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
