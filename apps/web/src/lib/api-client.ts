@@ -19,10 +19,16 @@ export class ApiClientError extends Error {
   }
 }
 
-async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "");
+
+function apiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`;
+}
+
+async function requestJson<T>(path: string, options?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(url, {
+    response = await fetch(apiUrl(path), {
       ...options,
       headers: {
         "Content-Type": "application/json",
