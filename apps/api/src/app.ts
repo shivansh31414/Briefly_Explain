@@ -14,12 +14,12 @@ export function createApp() {
   app.use(requestIdMiddleware);
   app.use(
     helmet({
-      crossOriginResourcePolicy: { policy: "same-site" },
+      crossOriginResourcePolicy: { policy: "cross-origin" },
     })
   );
 
   const allowedOrigins = env.WEB_ORIGIN.split(",")
-    .map((o) => o.trim())
+    .map((o) => o.trim().replace(/\/+$/, ""))
     .filter(Boolean);
 
   app.use(
