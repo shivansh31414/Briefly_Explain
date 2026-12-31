@@ -20,7 +20,10 @@ export type AppEnv = z.infer<typeof EnvSchema>;
 export function loadEnv(overrides?: Partial<Record<string, string>>): AppEnv {
   const parsed = EnvSchema.safeParse({
     NODE_ENV: overrides?.NODE_ENV ?? process.env.NODE_ENV,
-    API_PORT: overrides?.API_PORT ?? process.env.API_PORT,
+    API_PORT:
+      overrides?.PORT ??
+      overrides?.API_PORT ??
+      (process.env.PORT || process.env.API_PORT || undefined),
     WEB_ORIGIN: overrides?.WEB_ORIGIN ?? process.env.WEB_ORIGIN,
     GEMINI_API_KEY: overrides?.GEMINI_API_KEY ?? process.env.GEMINI_API_KEY,
     GEMINI_MODEL: overrides?.GEMINI_MODEL ?? process.env.GEMINI_MODEL,
