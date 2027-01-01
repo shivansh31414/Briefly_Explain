@@ -3,7 +3,7 @@ services:
     name: briefready-api
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build -w @briefready/shared && npm run build -w @briefready/api
+    buildCommand: npm ci --include=dev && npm run build -w @briefready/shared && npm run build -w @briefready/api
     startCommand: npm run start -w @briefready/api
     healthCheckPath: /api/health
     envVars:
